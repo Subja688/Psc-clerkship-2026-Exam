@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S GHOSH ACADEMY — WBPSC CLERKSHIP 2026 FULL LENGTH MOCK TEST</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-dark: #061324;
+      --gold: #d4af37;
+      --gold-light: #f5e6b3;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* TOP BRAND BAR */
+    .top-bar {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 2px 0 0;
+    }
+
+    /* EXAM STICKY HEADER */
+    .exam-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exam-header-brand .h-academy {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .exam-header-brand .h-exam {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .timer-pill {
+      background: var(--navy-dark);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.danger {
+      background: var(--red);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
+    .hero-banner .sub-meta {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .error-text {
+      color: var(--red);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .num-col { text-align: right; }
+
+    .inst-list {
+      padding-left: 20px;
+      margin: 12px 0 18px;
+    }
+
+    .inst-list li {
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .agree-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .agree-box input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--navy);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #c29d28;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface);
+    }
+
+    .btn-review {
+      background: #ffffff;
+      color: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .btn-submit {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    /* EXAM LAYOUT */
+    .exam-layout {
+      display: none;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .sec-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1.5px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sec-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-badge {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      background: #ffffff;
+      font-weight: 500;
+    }
+
+    .opt-item.selected {
+      border-color: var(--navy);
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .opt-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* PALETTE */
+    .palette-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .palette-title {
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid #94a3b8;
+    }
+
+    .dot-ans { background: var(--green); border-color: var(--green); }
+    .dot-unans { background: #e2e8f0; }
+    .dot-rev { background: var(--purple); border-color: var(--purple); }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .p-btn {
+      padding: 7px 0;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .p-btn.answered {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .p-btn.review {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+
+    .p-btn.current {
+      outline: 3px solid var(--gold);
+      border-color: var(--navy-dark);
+    }
+
+    /* MODALS & SCREENS */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 19, 36, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      border-top: 6px solid var(--gold);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+    }
+
+    .blocked-screen {
+      display: none;
+      max-width: 620px;
+      margin: 40px auto;
+      background: #ffffff;
+      border: 2px solid var(--red);
+      border-top: 6px solid var(--red);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .blocked-screen h2 {
+      color: var(--red);
+      margin-top: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    .status-ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    .status-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #d97706;
+    }
+
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .ans-right { color: var(--green); font-weight: 700; }
+    .ans-wrong { color: var(--red); font-weight: 700; }
+    .ans-skip { color: var(--muted); font-weight: 700; }
+
+    #instructionScreen, #resultScreen { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BRAND BAR -->
+  <div class="top-bar" id="topBrandBar">
+    <div>
+      <h1 class="brand-title">S GHOSH ACADEMY</h1>
+      <div class="brand-sub">WBPSC CLERKSHIP 2026 – FULL LENGTH MOCK TEST</div>
+    </div>
+    <div style="font-size:0.88rem; font-weight:700; color:var(--gold-light);">
+      100 Questions • 100 Marks • 60 Minutes • Neg: -0.25
+    </div>
+  </div>
+
+  <!-- STICKY EXAM HEADER -->
+  <header class="exam-header" id="examHeader">
+    <div class="exam-header-brand">
+      <div class="h-academy">S GHOSH ACADEMY</div>
+      <div class="h-exam">WBPSC CLERKSHIP MOCK TEST</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span id="headerCandidate" style="font-size:0.88rem; font-weight:600;"></span>
+      <span id="syncIndicator" style="font-size:0.8rem; color:var(--gold-light);"></span>
+      <div class="timer-pill" id="timerDisplay">60:00</div>
+    </div>
+  </header>
+
+  <!-- WARNING MODAL -->
+  <div class="modal-backdrop" id="warningModal">
+    <div class="modal-box">
+      <h3>সতর্কবার্তা (Tab Switching Warning)</h3>
+      <p>পরীক্ষা চলাকালীন ব্রাউজার ট্যাব পরিবর্তন শনাক্ত হয়েছে। পরবর্তী ট্যাব পরিবর্তনে আপনার Attempt বাতিল ও ব্লক করা হতে পারে।</p>
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-gold" onclick="closeWarningModal()">পরীক্ষায় ফিরে যান</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT CONFIRM MODAL -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-box">
+      <h3>পরীক্ষা জমা নিশ্চিত করুন</h3>
+      <p id="submitSummaryText"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button class="btn btn-outline" onclick="closeSubmitModal()">বাতিল</button>
+        <button class="btn btn-submit" id="confirmSubmitBtn" onclick="finalizeSubmission(false)">চূড়ান্ত Submit করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- BLOCKED SCREEN -->
+    <div class="blocked-screen" id="blockedScreen">
+      <h2>EXAM ATTEMPT BLOCKED</h2>
+      <p id="blockedDetail"></p>
+      <p style="color:var(--muted); font-size:0.92rem;">S GHOSH ACADEMY • WBPSC CLERKSHIP 2026</p>
+    </div>
+
+    <!-- 1. STUDENT REGISTRATION SCREEN -->
+    <section class="card" id="registrationScreen">
+      <div class="hero-banner">
+        <h2>S GHOSH ACADEMY</h2>
+        <div class="sub-meta">WBPSC CLERKSHIP 2026 – FULL LENGTH MOCK TEST • Student Registration</div>
+      </div>
+
+      <p>পরীক্ষা শুরু করার আগে নিচে আপনার সঠিক নাম ও ১০-সংখ্যার মোবাইল নম্বর দিন।</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="regName">Student Name (সম্পূর্ণ নাম) *</label>
+          <input type="text" id="regName" placeholder="যেমন: Subhadeep Ghosh" autocomplete="name" />
+          <div class="error-text" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone">Phone Number (১০ সংখ্যার মোবাইল নম্বর) *</label>
+          <input type="tel" id="regPhone" maxlength="14" placeholder="যেমন: 9876543210" autocomplete="tel" />
+          <div class="error-text" id="phoneError"></div>
+        </div>
+      </div>
+
+      <div id="regServerMsg" class="status-banner status-warn" style="display:none;"></div>
+
+      <button class="btn btn-gold" id="regSubmitBtn" onclick="handleRegistration()">পরবর্তী ধাপে যান (Instructions)</button>
+    </section>
+
+    <!-- 2. EXAM INSTRUCTIONS SCREEN -->
+    <section class="card" id="instructionScreen">
+      <div class="hero-banner">
+        <h2>S GHOSH ACADEMY</h2>
+        <div class="sub-meta">WBPSC CLERKSHIP 2026 – FULL LENGTH MOCK TEST</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>পরীক্ষার বিবরণ</th>
+            <th class="num-col">মান / তথ্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Total Questions</td><td class="num-col">100</td></tr>
+          <tr><td>Total Marks</td><td class="num-col">100</td></tr>
+          <tr><td>Time</td><td class="num-col">60 Minutes</td></tr>
+          <tr><td>Correct Answer</td><td class="num-col">+1</td></tr>
+          <tr><td>Wrong Answer</td><td class="num-col">-0.25</td></tr>
+          <tr><td>Unattempted</td><td class="num-col">0</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--navy); margin-top:18px;">Important Instructions</h3>
+      <ol class="inst-list">
+        <li>পরীক্ষার সময় 60 মিনিট।</li>
+        <li>প্রতিটি প্রশ্নের মান 1 নম্বর।</li>
+        <li>প্রতিটি ভুল উত্তরের জন্য 0.25 নম্বর কাটা হবে।</li>
+        <li>কোনও প্রশ্নের উত্তর না দিলে নম্বর কাটা হবে না।</li>
+        <li>পরীক্ষা শেষ হওয়ার আগে Submit করতে হবে।</li>
+        <li>Timer শেষ হলে পরীক্ষা Automatically Submit হবে।</li>
+        <li>পরীক্ষার সময় অস্বাভাবিক কার্যকলাপ শনাক্ত হলে Attempt বাতিল হতে পারে।</li>
+        <li>Tab Switching বা অন্য অননুমোদিত কার্যকলাপের ক্ষেত্রে Warning ও প্রয়োজনে Block করার ব্যবস্থা থাকবে।</li>
+      </ol>
+
+      <label class="agree-box" for="agreeCheckbox">
+        <input type="checkbox" id="agreeCheckbox" onchange="toggleStartButton()" />
+        <span>আমি S GHOSH ACADEMY-এর WBPSC CLERKSHIP 2026 Mock Test-এর সকল নির্দেশাবলী পড়েছি এবং সম্মতি দিচ্ছি।</span>
+      </label>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="backToRegistration()">তথ্য পরিবর্তন করুন</button>
+        <button class="btn btn-gold" id="startExamBtn" disabled onclick="beginExam()">Start Exam</button>
+      </div>
+    </section>
+
+    <!-- 3. EXAM INTERFACE -->
+    <div class="exam-layout" id="examLayout">
+      <main class="card" style="margin-bottom:0;">
+        <div class="section-tabs">
+          <button type="button" class="sec-btn active" id="tab-GK" onclick="switchSection('GK')">GK (1–40)</button>
+          <button type="button" class="sec-btn" id="tab-English" onclick="switchSection('English')">English (41–70)</button>
+          <button type="button" class="sec-btn" id="tab-Mathematics" onclick="switchSection('Mathematics')">Mathematics (71–100)</button>
+        </div>
+
+        <div class="q-meta">
+          <span class="q-badge" id="qSubjectBadge">GK</span>
+          <span id="qCounterLabel">Question 1 of 100</span>
+          <span>Marks: +1 | Negative: -0.25</span>
+        </div>
+
+        <div class="q-text" id="questionText"></div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="action-bar">
+          <div class="action-group">
+            <button type="button" class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">Previous</button>
+            <button type="button" class="btn" onclick="saveAndNext()">Save &amp; Next</button>
+            <button type="button" class="btn btn-outline" onclick="clearResponse()">Clear Response</button>
+            <button type="button" class="btn btn-review" onclick="markForReview()">Mark for Review</button>
+          </div>
+          <button type="button" class="btn btn-submit" onclick="openSubmitModal()">Submit Exam</button>
+        </div>
+      </main>
+
+      <aside class="palette-card">
+        <h3 class="palette-title">Question Palette</h3>
+        <div class="legend">
+          <div class="legend-item"><span class="dot dot-ans"></span> Answered</div>
+          <div class="legend-item"><span class="dot dot-unans"></span> Unanswered</div>
+          <div class="legend-item"><span class="dot dot-rev"></span> Marked for Review</div>
+          <div class="legend-item"><span style="border:2px solid var(--gold); padding:0 4px; font-size:0.72rem;">Curr</span> Highlighted</div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </aside>
+    </div>
+
+    <!-- 4. RESULT SCREEN -->
+    <section class="card" id="resultScreen"></section>
+
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8a15KxPKwDhWM1c5EN1-ljUdjLS3_-3a49wIqV6hXtHwWAoP59XettXFkAwtiPbiG/exec";
+    const TOTAL_SECONDS = 60 * 60; // 60 minutes
+
+    // 100 Moderate WBPSC Clerkship Questions:
+    // 1-40: General Knowledge (History, Polity/Constitution, Geography, WB, Static GK, CA 2026, Science, World GK)
+    // 41-70: English (Moderate Grammar, Vocabulary, Idioms, Error/Structure/Clauses)
+    // 71-100: Mathematics (Moderate Arithmetic Applications & Mensuration)
+    const QUESTIONS = [
+      // ================= GENERAL KNOWLEDGE (1 - 40) =================
+      { id: 1, subject: "GK", topic: "Ancient Indian History", q: "কোন গুপ্ত শাসকের শাসনকালে চীনা পর্যটক ফা-হিয়েন ভারত ভ্রমণ করেন এবং পাটলিপুত্র ও মথুরার সামাজিক অবস্থার বিবরণ দেন?", options: ["সমুদ্রগুপ্ত", "দ্বিতীয় চন্দ্রগুপ্ত", "কুমারগুপ্ত", "স্কন্দগুপ্ত"], ans: 1 },
+      { id: 2, subject: "GK", topic: "Ancient Indian History", q: "হর্ষবর্ধনের রাজসভায় আগত হিউয়েন সাং কোন স্থানে অনুষ্ঠিত ধর্মীয় সমাবেশের জন্য বিশেষভাবে পরিচিত?", options: ["তক্ষশিলা", "কনৌজ ও প্রয়াগ", "উত্তরাপথ", "বৈশালী"], ans: 1 },
+      { id: 3, subject: "GK", topic: "Medieval Indian History", q: "দিল্লির সুলতানি শাসনে 'দক্তা' ও 'চাহলগানি' বা চল্লিশ চক্রের ক্ষমতা কোন সুলতান ভেঙে দেন?", options: ["ইলতুৎমিস", "গিয়াসউদ্দিন বলবন", "আলাউদ্দিন খলজি", "মহম্মদ বিন তুঘলক"], ans: 1 },
+      { id: 4, subject: "GK", topic: "Medieval Indian History", q: "আকবরের রাজস্ব ব্যবস্থায় 'জাবতি' বা 'আইন-ই-দহশালা' প্রথার মূল রূপকার কে ছিলেন?", options: ["বৈরাম খাঁ", "রাজা টোডরমল", "আবুল ফজল", "মানসিংহ"], ans: 1 },
+      { id: 5, subject: "GK", topic: "Modern Indian History", q: "১৮৭৮ সালের ভার্নাকুলার প্রেস অ্যাক্ট কোন ভাইসরয়ের সময়ে জারি হয় এবং কোন পত্রিকা রাতারাতি ইংরেজি ভাষায় রূপান্তরিত হয়েছিল?", options: ["লর্ড রিপন – দ্য হিন্দু", "লর্ড লিটন – অমৃত বাজার পত্রিকা", "লর্ড কার্জন – বেঙ্গলী", "লর্ড ডাফরিন – স্টেটসম্যান"], ans: 1 },
+      { id: 6, subject: "GK", topic: "Bengal History", q: "বাংলার নবজাগরণ ও সংস্কার আন্দোলনে ঈশ্বরচন্দ্র বিদ্যাসাগরের উদ্যোগে বিধবা বিবাহ আইন কবে পাশ হয়?", options: ["১৮৫৪", "১৮৫৬", "১৮৫৮", "১৮৬১"], ans: 1 },
+      { id: 7, subject: "GK", topic: "Indian National Movement", q: "১৯২৮ সালের বারদোলি সত্যাগ্রহের নেতৃত্ব কে দেন এবং কোন আন্দোলনকে কেন্দ্র করে মহাত্মা গান্ধী অসহযোগ আন্দোলন প্রত্যাহার করেন?", options: ["সর্দার প্যাটেল – চৌরিচৌরা ঘটনা", "সুভাষচন্দ্র বসু – কাকোরি ঘটনা", "জওহরলাল নেহরু – ডান্ডি মার্চ", "চিত্ররঞ্জন দাশ – জালিয়ানওয়ালাবাগ"], ans: 0 },
+      { id: 8, subject: "GK", topic: "Indian National Movement", q: "১৯৪২ সালের ভারত ছাড়ো আন্দোলনের সময় কোথায় 'তাম্রলিপ্ত জাতীয় সরকার' গঠিত হয়েছিল?", options: ["বর্ধমান", "তৃণমূল মেদিনীপুর (তালুক)", "নদীয়া", "মুর্শিদাবাদ"], ans: 1 },
+      { id: 9, subject: "GK", topic: "Indian Constitution", q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদ অনুযায়ী রাষ্ট্রপতি জরুরি অবস্থা (National Emergency) জারি করতে পারেন এবং মৌলিক অধিকার স্থগিতের বিষয় কোন অংশে রয়েছে?", options: ["Article 352 ও Part III", "Article 356 ও Part IV", "Article 360 ও Part V", "Article 368 ও Part IX"], ans: 0 },
+      { id: 10, subject: "GK", topic: "Indian Polity", q: "লোকসভার স্পিকার ও রাজ্যসভার চেয়ারম্যানের অনুপস্থিতিতে যৌথ অধিবেশনে (Joint Sitting) সভাপতিত্ব করেন কে?", options: ["রাষ্ট্রপতি", "ডেপুটি স্পিকার (লোকসভা)", "প্রধানমন্ত্রী", "উপরাষ্ট্রপতি"], ans: 1 },
+      { id: 11, subject: "GK", topic: "Indian Polity", q: "সংবিধানের কোন সংশোধনীর মাধ্যমে পঞ্চায়েতি রাজ ব্যবস্থাকে সাংবিধানিক স্বীকৃতি এবং একাদশ তফসিল যুক্ত করা হয়?", options: ["৪২তম সংশোধনী", "৪৪তম সংশোধনী", "৭৩তম সংশোধনী", "৭৪তম সংশোধনী"], ans: 2 },
+      { id: 12, subject: "GK", topic: "Indian Constitution", q: "সংবিধানের কোন অনুচ্ছেদে 'অর্থ বিল' (Money Bill) সংক্রান্ত বিশেষ পদ্ধতি বর্ণিত আছে, যেখানে রাজ্যসভার ক্ষমতা সীমিত?", options: ["Article 109", "Article 110", "Article 112", "Article 117"], ans: 1 },
+      { id: 13, subject: "GK", topic: "Indian Geography", q: "নীলগিরি পর্বতমালার সর্বোচ্চ শৃঙ্গ কোনটি এবং এটি কোন রাজ্যে অবস্থিত?", options: ["আন্নামুদি – কেরল", "দোদাবেতা – তামিলনাড়ু", "কলসুবাই – মহারাষ্ট্র", "গুরুশিখর – রাজস্থান"], ans: 1 },
+      { id: 14, subject: "GK", topic: "West Bengal Geography", q: "পশ্চিমবঙ্গের কোন জেলায় 'তরাই' ও 'ডুয়ার্স' উভয় ভূ-প্রকৃতির বৈশিষ্ট্য দেখা যায়?", options: ["দার্জিলিং", "জলপাইগুড়ি", "কোচবিহার", "উত্তর দিনাজপুর"], ans: 1 },
+      { id: 15, subject: "GK", topic: "Rivers and Tributaries", q: "পশ্চিমবঙ্গের কোন নদীটি গঙ্গার ডান তীরের উপনদী এবং রাজমহল পাহাড়ের কাছে গঙ্গায় মিলিত হয়েছে?", options: ["অজয়", "দামোদর", "ময়ূরাক্ষী", "কংসাবতী"], ans: 1 },
+      { id: 16, subject: "GK", topic: "Rivers and Tributaries", q: "নিচের কোন নদীটি পূর্ববাহিনী হয়ে বঙ্গোপসাগরে পড়েছে, কিন্তু এর উৎপত্তিস্থল পশ্চিমঘাট পর্বতমালার ত্র্যম্বকেশ্বর?", options: ["কৃষ্ণা", "গোদাবরী", "কাবেরী", "মহানদী"], ans: 1 },
+      { id: 17, subject: "GK", topic: "Indian Economy", q: "ভারতে 'রেপো রেট' (Repo Rate) বৃদ্ধি করলে বাণিজ্যিক ব্যাঙ্কগুলোর ঋণ নেওয়ার খরচ ও বাজারে মুদ্রাস্ফীতির উপর কী প্রভাব পড়ে?", options: ["খরচ কমে ও মুদ্রাস্ফীতি বাড়ে", "খরচ বাড়ে ও মুদ্রাস্ফীতি নিয়ন্ত্রণে চাপ পড়ে", "কোনো প্রভাব পড়ে না", "শুধুমাত্র বৈদেশিক মুদ্রা বাড়ে"], ans: 1 },
+      { id: 18, subject: "GK", topic: "Agriculture", q: "খারিফ শস্য (Kharif crop) সাধারণত কোন ঋতুতে বপন করা হয় এবং কোন ফসলটি খারিফ শ্রেণির অন্তর্ভুক্ত?", options: ["শীতের শুরু – গম", "বর্ষার শুরু – ধান ও কার্পাস", "গ্রীষ্মের শেষ – সরিষা", "বসন্তের শুরু – বার্লি"], ans: 1 },
+      { id: 19, subject: "GK", topic: "Indian Economy", q: "ভারতের সংবিধানের কোন অনুচ্ছেদ অনুযায়ী প্রতি পাঁচ বছর অন্তর অর্থ কমিশন (Finance Commission) গঠিত হয়?", options: ["Article 265", "Article 280", "Article 300A", "Article 315"], ans: 1 },
+      { id: 20, subject: "GK", topic: "Static General Knowledge", q: "ভারতের প্রথম 'রামসার সাইট' (Ramsar Wetland) হিসেবে কোন দুটি জলাভূমিকে তালিকাভুক্ত করা হয়েছিল?", options: ["চিল্কা হ্রদ ও কেওলাদেও জাতীয় উদ্যান", "লোকটাক হ্রদ ও সুন্দরবন", "পুলিকট হ্রদ ও ভেম্বানাদ", "কলেরু হ্রদ ও সম্বর হ্রদ"], ans: 0 },
+      { id: 21, subject: "GK", topic: "Static General Knowledge", q: "শাস্ত্রীয় নৃত্যশৈলী 'সত্রিয়া' (Sattriya) ভারতের কোন রাজ্যের সাথে যুক্ত এবং এর প্রবক্তা কে?", options: ["মণিপুর – গুরু বিপিন সিং", "অসম – শঙ্করদেব", "ওড়িশা – কেলুচরণ মহাপাত্র", "কেরল – ভল্লাথোল"], ans: 1 },
+      { id: 22, subject: "GK", topic: "Current Affairs 2026", q: "ডিসেম্বর ২০২৬-এ বিনা প্রতিদ্বন্দ্বিতায় কে Indian Olympic Association (IOA)-এর সভাপতি নির্বাচিত হন?", options: ["পি. টি. ঊষা", "গগন নারং", "অভিনব বিন্দ্রা", "কর্ণম মালেশ্বরী"], ans: 1 },
+      { id: 23, subject: "GK", topic: "Current Affairs 2026", q: "ডিসেম্বর ২০২৬-এ গ্রামীণ স্থানীয় সংস্থা (RLB)-এর অনুদান বাস্তবায়নে ষোড়শ অর্থ কমিশনের সুপারিশ নিয়ে দ্বিতীয় আঞ্চলিক কর্মশালা কোথায় অনুষ্ঠিত হয়?", options: ["হায়দ্রাবাদ", "কলকাতা", "চণ্ডীগড়", "আমেদাবাদ"], ans: 1 },
+      { id: 24, subject: "GK", topic: "Current Affairs 2026", q: "ডিসেম্বর ২০২৬-এ কোন বিশ্ববিদ্যালয় ISRO-এর NRSC-এর সহযোগিতায় প্রায় ১৯.০৭ কিমি উচ্চতায় GPS-সহায়ক রেডিওসন্ড (radiosonde) পেলোড উৎক্ষেপণ করে?", options: ["কলকাতা বিশ্ববিদ্যালয়", "বিদ্যাসাগর বিশ্ববিদ্যালয়", "যাদবপুর বিশ্ববিদ্যালয়", "উত্তরবঙ্গ বিশ্ববিদ্যালয়"], ans: 1 },
+      { id: 25, subject: "GK", topic: "Physics", q: "একটি দোলকের দৈর্ঘ্য চারগুণ করা হলে এর দোলনকালের (Time Period) কী পরিবর্তন হবে?", options: ["অর্ধেক হবে", "দ্বিগুণ হবে", "চারগুণ হবে", "অপরিবর্তিত থাকবে"], ans: 1 },
+      { id: 26, subject: "GK", topic: "Physics", q: "অবতল দর্পণের বক্রতা কেন্দ্রে (Centre of Curvature) কোনো বস্তু রাখলে প্রতিবিম্বের অবস্থান ও প্রকৃতি কেমন হয়?", options: ["অসীমে, অত্যন্ত বিবর্ধিত", "বক্রতা কেন্দ্রে, সদ ও সমান আকারের", "ফোকাসে, বিন্দু আকারের", "দর্পণের পিছনে, অসদ ও খর্বিত"], ans: 1 },
+      { id: 27, subject: "GK", topic: "Chemistry", q: "জলের স্থায়ী খরতা (Permanent hardness) মূলত কোন যৌগগুলোর উপস্থিতির জন্য সৃষ্টি হয় এবং কীভাবে দূর করা যায়?", options: ["সোডিয়াম ক্লোরাইড – ফুটিয়ে", "ক্যালসিয়াম ও ম্যাগনেসিয়ামের ক্লোরাইড/সালফেট – ওয়াশিং সোডা বা আয়ন বিনিময়", "ম্যাগনেসিয়াম বাইকার্বোনেট – কেবল ছাঁকলে", "পটাশিয়াম নাইট্রেট – পাতনে"], ans: 1 },
+      { id: 28, subject: "GK", topic: "Chemistry", q: "ব্লিচিং পাউডারের রাসায়নিক সংকেত ও মূল কার্যকরী উপাদান কোনটি?", options: ["CaCO3", "CaOCl2", "NaHCO3", "CaSO4·2H2O"], ans: 1 },
+      { id: 29, subject: "GK", topic: "Biology", q: "মানুষের পরিপাকতন্ত্রে কোন অঙ্গের ক্ষরণে কোনো পরিপাক উৎসেচক (Digestive enzyme) না থাকলেও চর্বি ইমালসিফিকেশনে তা অপরিহার্য?", options: ["অগ্ন্যাশয় রস", "পিত্তরস (Bile)", "আন্ত্রিক রস", "লালারস"], ans: 1 },
+      { id: 30, subject: "GK", topic: "Biology", q: "উদ্ভিদের জাইলেম (Xylem) ও ফ্লোয়েম (Phloem) কলার মধ্যে কোনটি মূলত জীবিত কোষ দিয়ে গঠিত ও জৈব খাদ্য পরিবহন করে?", options: ["জাইলেম ট্রাকিড", "ফ্লোয়েম", "জাইলেম ভেসেল", "স্ক্লেরেনকাইমা"], ans: 1 },
+      { id: 31, subject: "GK", topic: "General Science", q: "একটি ঘরের বৈদ্যুতিক হিটারের কুণ্ডলীতে (Heating coil) উচ্চ রোধাঙ্ক ও উচ্চ গলনাঙ্কের ধাতু ব্যবহার করার মূল কারণ কী?", options: ["বিদ্যুৎ প্রবাহ শূন্য রাখা", "Joule heating অনুযায়ী দ্রুত তাপ উৎপন্ন করা ও গলে না যাওয়া", "ভোল্টেজ কমিয়ে দেওয়া", "চুম্বক ক্ষেত্র তৈরি করা"], ans: 1 },
+      { id: 32, subject: "GK", topic: "World Geography", q: "কোন প্রণালী ইউরোপ ও আফ্রিকা মহাদেশকে পৃথক করেছে এবং আটলান্টিক মহাসাগরকে ভূমধ্যসাগরের সাথে যুক্ত করেছে?", options: ["বাব-এল-মান্দেব", "জিব্রাল্টার প্রণালী", "বসফরাস প্রণালী", "হরমুজ প্রণালী"], ans: 1 },
+      { id: 33, subject: "GK", topic: "World Geography", q: "দক্ষিণ আমেরিকার কোন দুটি দেশ স্থলবেষ্টিত (Landlocked)?", options: ["চিলি ও পেরু", "বলিভিয়া ও প্যারাগুয়ে", "উরুগুয়ে ও গায়ানা", "ইকুয়েডর ও সুরিনাম"], ans: 1 },
+      { id: 34, subject: "GK", topic: "World General Knowledge", q: "আন্তর্জাতিক বিচার আদালত (ICJ)-এর সদর দপ্তর কোথায় অবস্থিত, যা জাতিসংঘের প্রধান ছয়টি অঙ্গের একটি?", options: ["জেনেভা", "দ্য হেগ", "ভিয়েনা", "নিউইয়র্ক"], ans: 1 },
+      { id: 35, subject: "GK", topic: "International Organisations", q: "বিশ্ব বাণিজ্য সংস্থা (WTO) কোন চুক্তির মাধ্যমে ১৯৯৫ সালে জেনারেল অ্যাগ্রিমেন্ট অন ট্যারিফস অ্যান্ড ট্রেড (GATT)-এর স্থলাভিষিক্ত হয়?", options: ["ব্রেটন উডস চুক্তি", "মারাকেশ চুক্তি", "কিয়োটো প্রোটোকল", "বাসেল চুক্তি"], ans: 1 },
+      { id: 36, subject: "GK", topic: "Important Events", q: "ভারতে 'জাতীয় ভোটার দিবস' প্রতি বছর কবে পালিত হয় এবং এর পেছনে নির্বাচন কমিশনের কোন প্রতিষ্ঠা দিবস জড়িত?", options: ["২৬ জানুয়ারি – সংবিধান কার্যকর দিবস", "২৫ জানুয়ারি – ECI প্রতিষ্ঠা দিবস (১৯৫০)", "১৫ আগস্ট – স্বাধীনতা দিবস", "১০ ডিসেম্বর – মানবাধিকার দিবস"], ans: 1 },
+      { id: 37, subject: "GK", topic: "Indian Constitution", q: "কোন রিট (Writ) কোনো অধস্তন আদালত বা ট্রাইব্যুনালকে তার এখতিয়ারের বাইরে গিয়ে রায় দেওয়া থেকে বিরত রাখার জন্য জারি করা হয়?", options: ["Habeas Corpus", "Prohibition", "Mandamus", "Quo Warranto"], ans: 1 },
+      { id: 38, subject: "GK", topic: "West Bengal Geography", q: "পশ্চিমবঙ্গের কোন অঞ্চলটি 'লাল মাটি ও ল্যাটেরাইট মৃত্তিকা' প্রধান এবং মালভূমি ও সমভূমির সংযোগস্থল হিসেবে পরিচিত?", options: ["সুন্দরবন", "রাঢ় অঞ্চল (বাঁকুড়া, বীরভূম, পশ্চিম বর্ধমান)", "উত্তরের তরাই", "কোচবিহার সমভূমি"], ans: 1 },
+      { id: 39, subject: "GK", topic: "Modern Indian History", q: "১৯০৫ সালের বঙ্গভঙ্গের বিরোধিতায় এবং স্বদেশী চেতনা প্রসারে 'রাখিবন্ধন' উৎসবের আহ্বান কে করেছিলেন?", options: ["বিপিনচন্দ্র পাল", "রবীন্দ্রনাথ ঠাকুর", "অরবিন্দ ঘোষ", "সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়"], ans: 1 },
+      { id: 40, subject: "GK", topic: "Indian Economy", q: "কোনো দেশের 'মাথাপিছু আয়' (Per Capita Income) কীভাবে নির্ণয় করা হয়?", options: ["মোট রপ্তানি ÷ মোট জনসংখ্যা", "জাতীয় আয় (National Income) ÷ মোট জনসংখ্যা", "মোট কর রাজস্ব ÷ কর্মক্ষম জনসংখ্যা", "বৈদেশিক ঋণ ÷ মোট পরিবার সংখ্যা"], ans: 1 },
+
+      // ================= ENGLISH (41 - 70) =================
+      { id: 41, subject: "English", topic: "Error Detection", q: "Identify the segment with a grammatical error: 'Scarcely had the bell rung than the students rushed out of the classroom.'", options: ["Scarcely had the bell rung", "than the students", "rushed out of", "the classroom."], ans: 1 },
+      { id: 42, subject: "English", topic: "Subject-Verb Agreement", q: "Select the correct verb: 'The captain, along with all his teammates, ___ confident of winning the tournament.'", options: ["are", "were", "is", "have been"], ans: 2 },
+      { id: 43, subject: "English", topic: "Prepositions", q: "Fill in the blank: 'His remarks were tangential ___ the main issue under discussion.'", options: ["with", "to", "on", "for"], ans: 1 },
+      { id: 44, subject: "English", topic: "Synonyms", q: "Choose the word closest in meaning to 'MITIGATE':", options: ["Aggravate", "Alleviate", "Complicate", "Prolong"], ans: 1 },
+      { id: 45, subject: "English", topic: "Antonyms", q: "Choose the word most nearly opposite in meaning to 'EPHEMERAL':", options: ["Perpetual", "Fleeting", "Evaporating", "Brief"], ans: 0 },
+      { id: 46, subject: "English", topic: "Voice Change", q: "Change into passive voice: 'People expect the committee to announce the results tomorrow.'", options: ["The committee is expected to announce the results tomorrow.", "The committee was expected announcing the results tomorrow.", "The results are expecting to be announced tomorrow.", "Tomorrow is expected to announce the results by people."], ans: 0 },
+      { id: 47, subject: "English", topic: "Narration", q: "Change into indirect speech: 'The teacher said to the boys, \"Do not waste time before the examination.\" '", options: ["The teacher told the boys that do not waste time.", "The teacher advised the boys not to waste time before the examination.", "The teacher asked the boys why they wasted time.", "The teacher warned the boys against wasting time not."], ans: 1 },
+      { id: 48, subject: "English", topic: "Idioms and Phrases", q: "What does the idiom 'To cut corners' mean in standard usage?", options: ["To trim paper neatly", "To do something cheaply or quickly by skipping quality steps", "To take a long detour", "To reduce working hours"], ans: 1 },
+      { id: 49, subject: "English", topic: "One Word Substitution", q: "One who pretends to have moral standards or beliefs that one's own behaviour does not conform to:", options: ["Hypocrite", "Ascetic", "Pessimist", "Pedant"], ans: 0 },
+      { id: 50, subject: "English", topic: "Spelling Correction", q: "Choose the correctly spelt word:", options: ["Maintenence", "Maintenance", "Maintainance", "Maintanance"], ans: 1 },
+      { id: 51, subject: "English", topic: "Sentence Improvement", q: "Improve the underlined part: 'I prefer tea than coffee in the morning.'", options: ["than coffee", "over coffee", "from coffee", "instead coffee"], ans: 1 },
+      { id: 52, subject: "English", topic: "Gerund and Infinitive", q: "Fill in the blank: 'He is looking forward ___ his old friends at the reunion.'", options: ["to meet", "meet", "to meeting", "met"], ans: 2 },
+      { id: 53, subject: "English", topic: "Clause", q: "Identify the type of underlined clause: 'I know the reason why he resigned from the post.'", options: ["Noun clause", "Adjective (Relative) clause", "Adverb clause of time", "Principal clause"], ans: 1 },
+      { id: 54, subject: "English", topic: "Articles", q: "Fill in the blanks: '___ honest man is respected by ___ everyone.' (Use appropriate article or no article)", options: ["An / no article needed", "A / the", "The / an", "An / a"], ans: 0 },
+      { id: 55, subject: "English", topic: "Tense", q: "Choose the correct tense form: 'By next June, she ___ at this institute for five years.'", options: ["will work", "will have worked", "has worked", "is working"], ans: 1 },
+      { id: 56, subject: "English", topic: "Vocabulary", q: "Choose the word that best fits: 'The evidence was too ___ to convict the accused in court.'", options: ["conclusive", "circumstantial", "decisive", "irrefutable"], ans: 1 },
+      { id: 57, subject: "English", topic: "Appropriate Word Usage", q: "Select the right word: 'The new policy had a ___ effect on small retailers.'", options: ["benefical", "salutary", "salutory", "benignly"], ans: 1 },
+      { id: 58, subject: "English", topic: "Antonyms", q: "Choose the antonym of 'CANDID':", options: ["Frank", "Outspoken", "Evasive", "Direct"], ans: 2 },
+      { id: 59, subject: "English", topic: "Synonyms", q: "Choose the synonym of 'AMENABLE':", options: ["Stubborn", "Compliant", "Defiant", "Hostile"], ans: 1 },
+      { id: 60, subject: "English", topic: "Idioms and Phrases", q: "What does 'On the fence' mean?", options: ["Guarding a boundary", "Undecided between two choices", "Standing on a wall", "Fully committed"], ans: 1 },
+      { id: 61, subject: "English", topic: "One Word Substitution", q: "A speech or piece of writing praising someone who has recently died:", options: ["Elegy", "Eulogy", "Soliloquy", "Satire"], ans: 1 },
+      { id: 62, subject: "English", topic: "Prepositions", q: "Fill in the blank: 'She was accused ___ leaking confidential documents.'", options: ["for", "of", "with", "about"], ans: 1 },
+      { id: 63, subject: "English", topic: "Sentence Structure", q: "Combine into a simple sentence: 'He completed his work. He went home.'", options: ["Having completed his work, he went home.", "He completed his work and he went home.", "Because he completed his work, he went home.", "When he completed his work, he went home."], ans: 0 },
+      { id: 64, subject: "English", topic: "Parts of Speech", q: "In 'He ran fast to catch the train', the word 'fast' functions as a/an:", options: ["Adjective", "Adverb", "Noun", "Preposition"], ans: 1 },
+      { id: 65, subject: "English", topic: "Error Detection", q: "Spot the error: 'Each of the five applicants have submitted their original certificates.'", options: ["Each of the", "five applicants", "have submitted", "their original certificates."], ans: 2 },
+      { id: 66, subject: "English", topic: "Fill in the Blanks", q: "Fill in the blank: 'Had I known about the delay, I ___ earlier.'", options: ["would start", "would have started", "started", "will start"], ans: 1 },
+      { id: 67, subject: "English", topic: "Spelling Correction", q: "Which word is spelt correctly?", options: ["Questionnaire", "Questionaire", "Questioneer", "Questionnarie"], ans: 0 },
+      { id: 68, subject: "English", topic: "Vocabulary", q: "Choose the meaning of 'CORROBORATE':", options: ["Contradict", "Confirm or support with evidence", "Conceal", "Distort"], ans: 1 },
+      { id: 69, subject: "English", topic: "Clause", q: "In 'Unless you work consistently, you cannot clear the examination', 'Unless you work consistently' is a/an:", options: ["Noun clause", "Adverb clause of condition", "Adjective clause", "Independent clause"], ans: 1 },
+      { id: 70, subject: "English", topic: "Sentence Improvement", q: "Replace the bracketed words: 'Little progress (have been made) so far in the project.'", options: ["have been made", "has been made", "are made", "were making"], ans: 1 },
+
+      // ================= MATHEMATICS (71 - 100) =================
+      { id: 71, subject: "Mathematics", topic: "Percentage", q: "কোনো সংখ্যার ৪০% যদি অপর একটি সংখ্যার ৩/৫ অংশের সমান হয়, তবে প্রথম ও দ্বিতীয় সংখ্যার অনুপাত কত?", options: ["২ : ৩", "৩ : ২", "৪ : ৫", "৫ : ৪"], ans: 1 },
+      { id: 72, subject: "Mathematics", topic: "Profit and Loss", q: "একজন ব্যবসায়ী একটি দ্রব্য ক্রয়মূল্যের চেয়ে ২৫% বেশি ধার্য করে এবং ধার্যমূল্যের উপর ১২% ছাড় দেয়। তার শতকরা লাভ কত?", options: ["৮%", "১০%", "১২%", "১৩%"], ans: 1 },
+      { id: 73, subject: "Mathematics", topic: "Discount", q: "একটি বইয়ের ধার্যমূল্য ৬০০ টাকা। পরপর ২০% ও ১০% ছাড় দেওয়া হলে বইটির চূড়ান্ত বিক্রয়মূল্য কত হবে?", options: ["৪২০ টাকা", "৪৩২ টাকা", "৪৫০ টাকা", "৪৮০ টাকা"], ans: 1 },
+      { id: 74, subject: "Mathematics", topic: "Simple Interest", q: "বার্ষিক ৬% সরল সুদে কোনো আসল কত বছরে নিজের ৩/২ গুণ হবে?", options: ["৬ বছর", "৮ বছর", "৮ ১/৩ বছর", "১০ বছর"], ans: 2 },
+      { id: 75, subject: "Mathematics", topic: "Compound Interest", q: "১০,০০০ টাকার ২ বছরের চক্রবৃদ্ধি সুদ ও সরল সুদের পার্থক্য ১০০ টাকা হলে, বার্ষিক সুদের হার কত?", options: ["৫%", "৮%", "১০%", "১২%"], ans: 2 },
+      { id: 76, subject: "Mathematics", topic: "Ratio and Proportion", q: "A : B = ৩ : ৪ এবং B : C = ৬ : ৫ হলে, A : C কত?", options: ["৯ : ১০", "১০ : ৯", "১৮ : ২০", "৩ : ৫"], ans: 0 },
+      { id: 77, subject: "Mathematics", topic: "Average", q: "১১টি সংখ্যার গড় ৫০। প্রথম ৬টি সংখ্যার গড় ৪৯ এবং শেষ ৬টি সংখ্যার গড় ৫২ হলে, ষষ্ঠ সংখ্যাটি কত?", options: ["৫২", "৫৬", "৫৮", "৬০"], ans: 1 },
+      { id: 78, subject: "Mathematics", topic: "Time and Work", q: "A ও B একসাথে একটি কাজ ১২ দিনে, B ও C ১৫ দিনে এবং A ও C ২০ দিনে করতে পারে। তিনজনে একসাথে কাজটি কত দিনে করবে?", options: ["৮ দিন", "১০ দিন", "১২ দিন", "১৫ দিন"], ans: 1 },
+      { id: 79, subject: "Mathematics", topic: "Pipes and Cisterns", q: "একটি চৌবাচ্চা A নল দিয়ে ২০ মিনিটে পূর্ণ হয় এবং B নল দিয়ে ৩০ মিনিটে খালি হয়। উভয় নল একসাথে খুলে দিলে খালি চৌবাচ্চাটি কত সময়ে পূর্ণ হবে?", options: ["৪০ মিনিট", "৬০ মিনিট", "৫০ মিনিট", "২৫ মিনিট"], ans: 1 },
+      { id: 80, subject: "Mathematics", topic: "Time, Speed and Distance", q: "একজন ব্যক্তি স্থির জলে ঘণ্টায় ৯ কিমি বেগে নৌকা চালাতে পারে। স্রোতের বেগ ঘণ্টায় ৩ কিমি হলে, স্রোতের অনুকূলে ২৪ কিমি যেতে কত সময় লাগবে?", options: ["১.৫ ঘণ্টা", "২ ঘণ্টা", "৩ ঘণ্টা", "৪ ঘণ্টা"], ans: 1 },
+      { id: 81, subject: "Mathematics", topic: "Train Problems", q: "১৮০ মিটার দীর্ঘ একটি ট্রেন ঘণ্টায় ৭২ কিমি বেগে চলে, একটি ২৪০ মিটার দীর্ঘ প্ল্যাটফর্ম অতিক্রম করতে কত সেকেন্ড সময় নেবে?", options: ["১৮ সেকেন্ড", "২১ সেকেন্ড", "২৪ সেকেন্ড", "৩০ সেকেন্ড"], ans: 1 },
+      { id: 82, subject: "Mathematics", topic: "Number System", q: "কোন ক্ষুদ্রতম সংখ্যাকে ১২, ১৫, ২০ ও ২৫ দ্বারা ভাগ করলে প্রতি ক্ষেত্রেই ৭ অবশিষ্ট থাকে?", options: ["৩০৭", "২৯৩", "৩১২", "৩২৫"], ans: 0 },
+      { id: 83, subject: "Mathematics", topic: "HCF and LCM", q: "দুটি সংখ্যার গ.সা.গু. ১৬ এবং ল.সা.গু. ১৯২। একটি সংখ্যা ৬৪ হলে, অপর সংখ্যাটি কত?", options: ["৩২", "৪৮", "৫৬", "৭২"], ans: 1 },
+      { id: 84, subject: "Mathematics", topic: "Simplification", q: "(0.6)^2 + (0.8)^2 - 2(0.6)(0.8) + 0.04-এর মান কত?", options: ["০.০৪", "০.০৮", "০.১৬", "০.২৪"], ans: 1 },
+      { id: 85, subject: "Mathematics", topic: "Age Problems", q: "পিতা ও পুত্রের বর্তমান বয়সের অনুপাত ৭ : ২। ৫ বছর পর তাদের বয়সের অনুপাত হবে ৮ : ৩। পিতার বর্তমান বয়স কত?", options: ["২৮ বছর", "৩৫ বছর", "৪২ বছর", "৪৯ বছর"], ans: 1 },
+      { id: 86, subject: "Mathematics", topic: "Partnership", q: "A ও B একটি ব্যবসায় যথাক্রমে ২৪,০০০ টাকা ও ৩৬,০০০ টাকা বিনিয়োগ করে। বছরান্তে মোট ১৫,০০০ টাকা লাভ হলে, B-এর লাভের অংশ কত?", options: ["৬,০০০ টাকা", "৯,০০০ টাকা", "৭,৫০০ টাকা", "১০,০০০ টাকা"], ans: 1 },
+      { id: 87, subject: "Mathematics", topic: "Mixture and Alligation", q: "৪০ লিটার দুধ ও জলের মিশ্রণে দুধ ও জলের অনুপাত ৩ : ১। ওই মিশ্রণে আর কত লিটার জল মেশালে নতুন অনুপাত ৩ : ২ হবে?", options: ["৫ লিটার", "১০ লিটার", "১২ লিটার", "১৫ লিটার"], ans: 1 },
+      { id: 88, subject: "Mathematics", topic: "Mensuration", q: "একটি আয়তক্ষেত্রের দৈর্ঘ্য ৩০% বৃদ্ধি এবং প্রস্থ ২০% হ্রাস করা হলে, ক্ষেত্রফলের শতকরা পরিবর্তন কত হবে?", options: ["৪% বৃদ্ধি", "৪% হ্রাস", "৬% বৃদ্ধি", "১০% বৃদ্ধি"], ans: 0 },
+      { id: 89, subject: "Mathematics", topic: "Mensuration", q: "একটি বৃত্তের পরিধি ৪৪ সেমি হলে, বৃত্তটির ক্ষেত্রফল কত বর্গসেমি? (π = 22/7)", options: ["১৩৮", "১৪৪", "১৫৪", "১৬৮"], ans: 2 },
+      { id: 90, subject: "Mathematics", topic: "Arithmetic Applications", q: "একটি পরীক্ষায় ৬০% পরীক্ষার্থী ইংরেজিতে এবং ৭০% গণিতে উত্তীর্ণ হয়; ২০% উভয় বিষয়ে অনুত্তীর্ণ হলে, শতকরা কতজন উভয় বিষয়ে উত্তীর্ণ হয়েছে?", options: ["৪০%", "৪৫%", "৫০%", "৫৫%"], ans: 2 },
+      { id: 91, subject: "Mathematics", topic: "Percentage", q: "একটি শহরের জনসংখ্যা প্রতি বছর ১০% হারে বৃদ্ধি পায়। বর্তমান জনসংখ্যা ২০,০০০ হলে, ২ বছর পর জনসংখ্যা কত হবে?", options: ["২২,০০০", "২৪,০০০", "২৪,২০০", "২৪,৪০০"], ans: 2 },
+      { id: 92, subject: "Mathematics", topic: "Profit and Loss", q: "১২টি পেনের ক্রয়মূল্য ১০টি পেনের বিক্রয়মূল্যের সমান হলে, শতকরা লাভ কত?", options: ["১৫%", "২০%", "২৫%", "৩০%"], ans: 1 },
+      { id: 93, subject: "Mathematics", topic: "Time and Work", q: "৮ জন পুরুষ বা ১২ জন মহিলা একটি কাজ ১৬ দিনে করতে পারেন। ৪ জন পুরুষ ও ৬ জন মহিলা একসাথে কাজটি কত দিনে করবেন?", options: ["১২ দিন", "১৪ দিন", "১৬ দিন", "২০ দিন"], ans: 2 },
+      { id: 94, subject: "Mathematics", topic: "Time, Speed and Distance", q: "একজন ব্যক্তি নির্দিষ্ট দূরত্ব ঘণ্টায় ৩০ কিমি বেগে যায় এবং ঘণ্টায় ৪৫ কিমি বেগে ফিরে আসে। সমগ্র যাত্রাপথে তার গড় গতিবেগ কত কিমি/ঘণ্টা?", options: ["৩৫", "৩৬", "৩৭.৫", "৪০"], ans: 1 },
+      { id: 95, subject: "Mathematics", topic: "Number System", q: "দুটি সংখ্যার যোগফল ৮৪ এবং বিয়োগফল ১২ হলে, সংখ্যা দুটির অনুপাত কত?", options: ["৪ : ৩", "৭ : ৫", "৫ : ৪", "৯ : ৭"], ans: 1 },
+      { id: 96, subject: "Mathematics", topic: "Compound Interest", q: "বার্ষিক ২০% হারে ২ বছরে ১,০০০ টাকার চক্রবৃদ্ধি সুদ কত হবে?", options: ["৪০০ টাকা", "৪২০ টাকা", "৪৪০ টাকা", "৪৬০ টাকা"], ans: 2 },
+      { id: 97, subject: "Mathematics", topic: "Ratio and Proportion", q: "একটি ব্যাগে ১ টাকা, ৫০ পয়সা ও ২৫ পয়সার মুদ্রার অনুপাত ১ : ২ : ৪। মোট মূল্য ২১০ টাকা হলে, ২৫ পয়সার মুদ্রার সংখ্যা কত?", options: ["১২০", "১৪০", "১৬০", "২৪০"], ans: 3 },
+      { id: 98, subject: "Mathematics", topic: "Average", q: "প্রথম ৯টি মৌলিক সংখ্যার গড় কত?", options: ["১০", "১১ ১/৯", "১২", "১২ ২/৯"], ans: 1 },
+      { id: 99, subject: "Mathematics", topic: "Mensuration", q: "একটি ত্রিভুজের ভূমি ১৬ সেমি এবং উচ্চতা ৯ সেমি হলে, এর ক্ষেত্রফল একটি বর্গক্ষেত্রের ক্ষেত্রফলের সমান। বর্গক্ষেত্রটির বাহুর দৈর্ঘ্য কত সেমি?", options: ["৬ সেমি", "৮ সেমি", "৯ সেমি", "১২ সেমি"], ans: 1 },
+      { id: 100, subject: "Mathematics", topic: "Simplification", q: "যদি (x / y) = 4/5 হয়, তবে (3x + 2y) / (5x - y)-এর মান কত?", options: ["11/5", "22/15", "22/5", "11/15"], ans: 1 }
+    ];
+
+    const STORAGE_KEY = "sghosh_wbpsc_clerkship_2026_state_v1";
+    const QUEUE_KEY = "sghosh_wbpsc_clerkship_2026_queue_v1";
+
+    let state = {
+      name: "",
+      phone: "",
+      attemptId: "",
+      phase: "registration", // registration | instructions | exam | submitted | blocked
+      currentIndex: 0,
+      answers: {}, // { "1": 0, ... }
+      review: {},  // { "1": true, ... }
+      timeLeft: TOTAL_SECONDS,
+      warnings: 0,
+      submittedResult: null,
+      answerKey: null,
+      blockReason: ""
+    };
+
+    let timerId = null;
+    let isSubmitting = false;
+
+    function createAttemptId() {
+      return "WBPSC26-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+
+    function normalizePhoneInput(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+      if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+      return digits;
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = Object.assign({}, state, parsed);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function enqueuePayload(payload) {
+      try {
+        const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+        if (!q.some(item => item.action === payload.action && item.attemptId === payload.attemptId)) {
+          q.push(payload);
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+        }
+      } catch (_) {}
+    }
+
+    async function flushQueue() {
+      try {
+        const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+        if (!q.length) return;
+        const remaining = [];
+        for (const payload of q) {
+          const resp = await postToBackend(payload, false);
+          if (!resp || !resp.ok) {
+            remaining.push(payload);
+          } else if (payload.action === "submit" && resp.result) {
+            state.phase = "submitted";
+            state.submittedResult = resp.result;
+            state.answerKey = resp.answerKey || null;
+            saveLocalState();
+            renderScreen();
+          }
+        }
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
+        updateSyncIndicator();
+      } catch (_) {}
+    }
+
+    async function postToBackend(payload, useBeaconOnFail) {
+      const bodyStr = JSON.stringify(payload);
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyStr
+        });
+        const data = await res.json();
+        return data;
+      } catch (err) {
+        if (useBeaconOnFail && navigator.sendBeacon) {
+          try {
+            const blob = new Blob([bodyStr], { type: "text/plain;charset=utf-8" });
+            navigator.sendBeacon(GOOGLE_SCRIPT_URL, blob);
+          } catch (_) {}
+        }
+        return null;
+      }
+    }
+
+    function updateSyncIndicator() {
+      const el = document.getElementById("syncIndicator");
+      if (!el) return;
+      try {
+        const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+        el.textContent = q.length > 0 ? `Offline Sync Pending (${q.length})` : "Synced";
+      } catch (_) {
+        el.textContent = "";
+      }
+    }
+
+    window.addEventListener("online", () => {
+      flushQueue();
+    });
+
+    // REGISTRATION VALIDATION & SERVER CHECK
+    async function handleRegistration() {
+      const nameInput = document.getElementById("regName");
+      const phoneInput = document.getElementById("regPhone");
+      const nameErr = document.getElementById("nameError");
+      const phoneErr = document.getElementById("phoneError");
+      const serverMsg = document.getElementById("regServerMsg");
+      const btn = document.getElementById("regSubmitBtn");
+
+      nameErr.textContent = "";
+      phoneErr.textContent = "";
+      serverMsg.style.display = "none";
+
+      const name = nameInput.value.trim();
+      const phone = normalizePhoneInput(phoneInput.value);
+
+      let valid = true;
+      if (!name || name.length < 2) {
+        nameErr.textContent = "অনুগ্রহ করে আপনার সম্পূর্ণ নাম লিখুন।";
+        valid = false;
+      }
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        phoneErr.textContent = "সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন (6, 7, 8 বা 9 দিয়ে শুরু)।";
+        valid = false;
+      }
+      if (!valid) return;
+
+      btn.disabled = true;
+      btn.textContent = "যাচাই করা হচ্ছে...";
+
+      const checkResp = await postToBackend({
+        action: "register_check",
+        name: name,
+        phone: phone
+      }, false);
+
+      btn.disabled = false;
+      btn.textContent = "পরবর্তী ধাপে যান (Instructions)";
+
+      if (checkResp && checkResp.ok && checkResp.allowed === false) {
+        if (checkResp.reason === "BLOCKED") {
+          state.name = name;
+          state.phone = phone;
+          state.phase = "blocked";
+          state.blockReason = checkResp.message;
+          saveLocalState();
+          renderScreen();
+          return;
+        }
+        serverMsg.textContent = checkResp.message || "এই নম্বর দিয়ে ইতিমধ্যেই পরীক্ষা সম্পন্ন হয়েছে।";
+        serverMsg.style.display = "block";
+        return;
+      }
+
+      state.name = name;
+      state.phone = phone;
+      if (!state.attemptId) {
+        state.attemptId = createAttemptId();
+      }
+      state.phase = "instructions";
+      saveLocalState();
+      renderScreen();
+    }
+
+    function backToRegistration() {
+      state.phase = "registration";
+      saveLocalState();
+      renderScreen();
+    }
+
+    function toggleStartButton() {
+      const checked = document.getElementById("agreeCheckbox").checked;
+      document.getElementById("startExamBtn").disabled = !checked;
+    }
+
+    function beginExam() {
+      if (!state.name || !state.phone) {
+        state.phase = "registration";
+        saveLocalState();
+        renderScreen();
+        return;
+      }
+      if (!document.getElementById("agreeCheckbox").checked) {
+        return;
+      }
+      state.phase = "exam";
+      saveLocalState();
+      renderScreen();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        if (state.phase !== "exam") {
+          clearInterval(timerId);
+          return;
+        }
+        state.timeLeft -= 1;
+        updateTimerDisplay();
+        if (state.timeLeft % 5 === 0) {
+          saveLocalState();
+        }
+        if (state.timeLeft <= 0) {
+          clearInterval(timerId);
+          state.timeLeft = 0;
+          saveLocalState();
+          finalizeSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const sec = Math.max(0, state.timeLeft);
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const remSecs = String(sec % 60).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${mins}:${remSecs}`;
+      if (sec <= 300) {
+        el.classList.add("danger");
+      } else {
+        el.classList.remove("danger");
+      }
+    }
+
+    function switchSection(subject) {
+      const firstIdx = QUESTIONS.findIndex(q => q.subject === subject);
+      if (firstIdx !== -1) {
+        state.currentIndex = firstIdx;
+        saveLocalState();
+        renderQuestionArea();
+        renderPalette();
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIndex = idx;
+      saveLocalState();
+      renderQuestionArea();
+      renderPalette();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        goToQuestion(state.currentIndex - 1);
+      }
+    }
+
+    function saveAndNext() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(state.currentIndex + 1);
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      state.answers[String(qId)] = optIdx;
+      saveLocalState();
+      renderQuestionArea();
+      renderPalette();
+    }
+
+    function clearResponse() {
+      const q = QUESTIONS[state.currentIndex];
+      delete state.answers[String(q.id)];
+      delete state.review[String(q.id)];
+      saveLocalState();
+      renderQuestionArea();
+      renderPalette();
+    }
+
+    function markForReview() {
+      const q = QUESTIONS[state.currentIndex];
+      const key = String(q.id);
+      if (state.review[key]) {
+        delete state.review[key];
+      } else {
+        state.review[key] = true;
+      }
+      saveLocalState();
+      renderPalette();
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        goToQuestion(state.currentIndex + 1);
+      }
+    }
+
+    function renderQuestionArea() {
+      const q = QUESTIONS[state.currentIndex];
+      const key = String(q.id);
+      const chosen = state.answers[key];
+
+      ["GK", "English", "Mathematics"].forEach(sec => {
+        const btn = document.getElementById("tab-" + sec);
+        if (btn) {
+          btn.classList.toggle("active", q.subject === sec);
+        }
+      });
+
+      document.getElementById("qSubjectBadge").textContent = `${q.subject} • ${q.topic}`;
+      document.getElementById("qCounterLabel").textContent = `Question ${state.currentIndex + 1} of ${QUESTIONS.length}`;
+      document.getElementById("questionText").textContent = `${state.currentIndex + 1}. ${q.q}`;
+
+      const labels = ["A", "B", "C", "D"];
+      const listEl = document.getElementById("optionsList");
+      listEl.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const label = document.createElement("label");
+        label.className = "opt-item" + (chosen === idx ? " selected" : "");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "current_q_opt";
+        radio.checked = chosen === idx;
+        radio.onchange = () => selectOption(q.id, idx);
+
+        const span = document.createElement("span");
+        span.textContent = `${labels[idx]}. ${optText}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        listEl.appendChild(label);
+      });
+
+      document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const key = String(q.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-btn";
+        btn.textContent = String(idx + 1);
+
+        if (state.review[key]) {
+          btn.classList.add("review");
+        } else if (state.answers[key] !== undefined) {
+          btn.classList.add("answered");
+        }
+
+        if (idx === state.currentIndex) {
+          btn.classList.add("current");
+        }
+
+        btn.onclick = () => goToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function openSubmitModal() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unattemptedCount = QUESTIONS.length - answeredCount;
+      document.getElementById("submitSummaryText").textContent =
+        `মোট প্রশ্ন: 100 | উত্তর দেওয়া হয়েছে: ${answeredCount} | উত্তর দেওয়া হয়নি: ${unattemptedCount}। আপনি কি পরীক্ষা জমা দিতে চান?`;
+      document.getElementById("submitModal").style.display = "flex";
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submitModal").style.display = "none";
+    }
+
+    async function finalizeSubmission(isAuto) {
+      if (isSubmitting || state.phase === "submitted" || state.phase === "blocked") return;
+      isSubmitting = true;
+      closeSubmitModal();
+      clearInterval(timerId);
+
+      const confirmBtn = document.getElementById("confirmSubmitBtn");
+      if (confirmBtn) confirmBtn.disabled = true;
+
+      const payload = {
+        action: "submit",
+        attemptId: state.attemptId,
+        name: state.name,
+        phone: state.phone,
+        answers: state.answers,
+        autoSubmitted: Boolean(isAuto)
+      };
+
+      enqueuePayload(payload);
+      updateSyncIndicator();
+
+      const resp = await postToBackend(payload, true);
+
+      if (resp && resp.ok && resp.result) {
+        removeFromQueue("submit", state.attemptId);
+        state.phase = "submitted";
+        state.submittedResult = resp.result;
+        state.answerKey = resp.answerKey || null;
+        saveLocalState();
+        isSubmitting = false;
+        renderScreen();
+        return;
+      }
+
+      // Fallback local summary while offline/retrying sync
+      const localSummary = computeLocalFallbackResult();
+      state.phase = "submitted";
+      state.submittedResult = localSummary;
+      state.submittedResult.pendingSync = true;
+      saveLocalState();
+      isSubmitting = false;
+      renderScreen();
+    }
+
+    function removeFromQueue(action, attemptId) {
+      try {
+        const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+        const filtered = q.filter(item => !(item.action === action && item.attemptId === attemptId));
+        localStorage.setItem(QUEUE_KEY, JSON.stringify(filtered));
+        updateSyncIndicator();
+      } catch (_) {}
+    }
+
+    function computeLocalFallbackResult() {
+      let answered = 0;
+      const subjAns = { GK: 0, English: 0, Mathematics: 0 };
+      QUESTIONS.forEach(q => {
+        if (state.answers[String(q.id)] !== undefined) {
+          answered++;
+          subjAns[q.subject]++;
+        }
+      });
+      return {
+        name: state.name,
+        phone: state.phone,
+        totalMarks: 100,
+        correct: null,
+        wrong: null,
+        unattempted: QUESTIONS.length - answered,
+        negativeMarks: null,
+        finalScore: null,
+        percentage: null,
+        subjects: {
+          GK: { obtained: null, total: 40, answered: subjAns.GK },
+          English: { obtained: null, total: 30, answered: subjAns.English },
+          Mathematics: { obtained: null, total: 30, answered: subjAns.Mathematics }
+        }
+      };
+    }
+
+    function renderResultScreen() {
+      const res = state.submittedResult || {};
+      const rSec = res.subjects || {};
+      const gkVal = rSec.GK && rSec.GK.obtained !== null && rSec.GK.obtained !== undefined ? rSec.GK.obtained : "--";
+      const engVal = rSec.English && rSec.English.obtained !== null && rSec.English.obtained !== undefined ? rSec.English.obtained : "--";
+      const mathVal = rSec.Mathematics && rSec.Mathematics.obtained !== null && rSec.Mathematics.obtained !== undefined ? rSec.Mathematics.obtained : "--";
+
+      const finalScoreText = res.finalScore !== null && res.finalScore !== undefined ? `${res.finalScore} / 100` : "Server Sync Pending";
+      const correctText = res.correct !== null && res.correct !== undefined ? res.correct : "--";
+      const wrongText = res.wrong !== null && res.wrong !== undefined ? res.wrong : "--";
+      const unattText = res.unattempted !== null && res.unattempted !== undefined ? res.unattempted : "--";
+      const negText = res.negativeMarks !== null && res.negativeMarks !== undefined ? res.negativeMarks.toFixed(2) : "--";
+      const pctText = res.percentage !== null && res.percentage !== undefined ? `${res.percentage}%` : "--";
+
+      const syncBanner = res.pendingSync
+        ? `<div class="status-banner status-warn">নেটওয়ার্ক সংযোগ ফিরে এলে সার্ভার থেকে চূড়ান্ত হিসাব ও Answer Key স্বয়ংক্রিয়ভাবে আপডেট হবে। <button class="btn btn-outline" style="margin-left:8px; padding:5px 12px;" onclick="flushQueue()">এখনই Sync করুন</button></div>`
+        : `<div class="status-banner status-ok">আপনার উত্তরপত্র সফলভাবে সংরক্ষিত হয়েছে এবং Server-side Answer Key অনুযায়ী মূল্যায়ন সম্পন্ন হয়েছে।</div>`;
+
+      let keyReviewHtml = "";
+      if (state.answerKey) {
+        const optLabels = ["A", "B", "C", "D"];
+        keyReviewHtml = `<h3 style="color:var(--navy); margin-top:24px;">Answer Key ও উত্তরপত্র পর্যালোচনা</h3>`;
+        QUESTIONS.forEach((q, idx) => {
+          const userOpt = state.answers[String(q.id)];
+          const rightOpt = state.answerKey[String(q.id)];
+          let statusHtml = `<span class="ans-skip">Unattempted (0)</span>`;
+          if (userOpt !== undefined) {
+            if (Number(userOpt) === Number(rightOpt)) {
+              statusHtml = `<span class="ans-right">Correct (+1)</span>`;
+            } else {
+              statusHtml = `<span class="ans-wrong">Wrong (-0.25)</span>`;
+            }
+          }
+          const userDisplay = userOpt !== undefined ? `${optLabels[userOpt]}. ${q.options[userOpt]}` : "—";
+          const rightDisplay = rightOpt !== undefined ? `${optLabels[rightOpt]}. ${q.options[rightOpt]}` : "—";
+
+          keyReviewHtml += `
+            <div class="review-item">
+              <div style="font-weight:700;">${idx + 1}. [${q.subject}] ${q.q} — ${statusHtml}</div>
+              <div style="font-size:0.92rem;">আপনার উত্তর: ${userDisplay}</div>
+              <div style="font-size:0.92rem;" class="ans-right">সঠিক উত্তর: ${rightDisplay}</div>
+            </div>
+          `;
+        });
+      }
+
+      const el = document.getElementById("resultScreen");
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h2>S GHOSH ACADEMY</h2>
+          <div class="sub-meta">WBPSC CLERKSHIP 2026 – FULL LENGTH MOCK TEST • Result Sheet</div>
+        </div>
+
+        ${syncBanner}
+
+        <p><strong>Student Name:</strong> ${escapeHtml(res.name || state.name)} &nbsp;|&nbsp; <strong>Phone Number:</strong> ${escapeHtml(res.phone || state.phone)}</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Final Score</div><div class="kpi-val">${finalScoreText}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Total Marks</div><div class="kpi-val">100</div></div>
+          <div class="kpi-box"><div class="kpi-label">Correct Answers</div><div class="kpi-val">${correctText}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Wrong Answers</div><div class="kpi-val">${wrongText}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Unattempted</div><div class="kpi-val">${unattText}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Negative Marks</div><div class="kpi-val">${negText}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Percentage</div><div class="kpi-val">${pctText}</div></div>
+        </div>
+
+        <h3 style="color:var(--navy);">Subject-wise Result</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th class="num-col">Obtained Marks</th>
+              <th class="num-col">Total Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GK</td><td class="num-col">${gkVal}</td><td class="num-col">40</td></tr>
+            <tr><td>English</td><td class="num-col">${engVal}</td><td class="num-col">30</td></tr>
+            <tr><td>Mathematics</td><td class="num-col">${mathVal}</td><td class="num-col">30</td></tr>
+          </tbody>
+        </table>
+
+        ${keyReviewHtml}
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Tab switching handler during active exam: 1st switch = Warning, 2nd switch = Block
+    document.addEventListener("visibilitychange", () => {
+      if (state.phase === "exam" && document.hidden) {
+        state.warnings = (state.warnings || 0) + 1;
+        saveLocalState();
+
+        if (state.warnings === 1) {
+          document.getElementById("warningModal").style.display = "flex";
+        } else {
+          clearInterval(timerId);
+          const reason = "Repeated tab switching detected during exam";
+          state.phase = "blocked";
+          state.blockReason = reason;
+          saveLocalState();
+
+          const blockPayload = {
+            action: "block",
+            attemptId: state.attemptId,
+            name: state.name,
+            phone: state.phone,
+            reason: reason
+          };
+          enqueuePayload(blockPayload);
+          postToBackend(blockPayload, true).then(r => {
+            if (r && r.ok) removeFromQueue("block", state.attemptId);
+          });
+
+          renderScreen();
+        }
+      }
+    });
+
+    function closeWarningModal() {
+      document.getElementById("warningModal").style.display = "none";
+    }
+
+    function renderScreen() {
+      const topBar = document.getElementById("topBrandBar");
+      const examHeader = document.getElementById("examHeader");
+      const blockedScreen = document.getElementById("blockedScreen");
+      const regScreen = document.getElementById("registrationScreen");
+      const instScreen = document.getElementById("instructionScreen");
+      const examLayout = document.getElementById("examLayout");
+      const resultScreen = document.getElementById("resultScreen");
+
+      blockedScreen.style.display = "none";
+      regScreen.style.display = "none";
+      instScreen.style.display = "none";
+      examLayout.style.display = "none";
+      resultScreen.style.display = "none";
+      examHeader.style.display = "none";
+      topBar.style.display = "flex";
+
+      if (state.phase === "blocked") {
+        topBar.style.display = "none";
+        blockedScreen.style.display = "block";
+        document.getElementById("blockedDetail").textContent =
+          `${state.name || "Candidate"} (${state.phone || ""}) — ${state.blockReason || "Attempt blocked"}`;
+        return;
+      }
+
+      if (state.phase === "registration") {
+        regScreen.style.display = "block";
+        if (state.name) document.getElementById("regName").value = state.name;
+        if (state.phone) document.getElementById("regPhone").value = state.phone;
+        return;
+      }
+
+      if (state.phase === "instructions") {
+        instScreen.style.display = "block";
+        toggleStartButton();
+        return;
+      }
+
+      if (state.phase === "exam") {
+        topBar.style.display = "none";
+        examHeader.style.display = "flex";
+        examLayout.style.display = "grid";
+        document.getElementById("headerCandidate").textContent = `${state.name} (${state.phone})`;
+        updateTimerDisplay();
+        updateSyncIndicator();
+        renderQuestionArea();
+        renderPalette();
+        return;
+      }
+
+      if (state.phase === "submitted") {
+        resultScreen.style.display = "block";
+        renderResultScreen();
+      }
+    }
+
+    // Boot
+    loadLocalState();
+    if (!state.attemptId) {
+      state.attemptId = createAttemptId();
+      saveLocalState();
+    }
+    renderScreen();
+    if (state.phase === "exam") {
+      startTimer();
+    }
+    flushQueue();
+  </script>
+</body>
+</html>
